@@ -27,7 +27,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/synchronized
+      url: https://pypi.org/p/synchronized-lock
     permissions:
       id-token: write
     steps:

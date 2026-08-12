@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "synchronized"
+name = "synchronized-lock"
 version = "0.1.0"
 description = "Cross-process synchronization with a simple Python decorator"
 readme = "README.md"

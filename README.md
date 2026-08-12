@@ -10,7 +10,7 @@ decorated class does not need a base class or any lock-management plumbing.
 ## Installation
 
 ```bash
-python -m pip install synchronized
+python -m pip install synchronized-lock
 ```
 
 Python 3.10 or newer is required.
