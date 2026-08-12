@@ -37,8 +37,11 @@ test = [
   "twine>=5",
 ]
 
-[tool.setuptools]
-py-modules = ["synchronized"]
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+synchronized = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
