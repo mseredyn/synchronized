@@ -74,8 +74,13 @@ class Database:
         ...
 ```
 
-Without `lock_key()`, instance scope falls back to `id(self)`, which is only
-meaningful within one process.
+`lock_key()` must return a stable, non-empty string. Instance scope rejects
+objects without it because an in-memory identity cannot coordinate across
+processes.
+
+The decorator supports synchronous methods. Decorating `async def` is rejected
+with an error because holding a filesystem lock across an awaited coroutine
+requires different cancellation and concurrency semantics.
 
 ## Configuration
 
@@ -93,6 +98,9 @@ from synchronized import configure
 
 configure("/var/tmp/my-app-locks")
 ```
+
+Calling `configure()` again routes subsequent calls through the new directory,
+including lock names that were previously used.
 
 Every process that should coordinate must use the same directory. Lock names
 are converted to portable filenames and include a SHA-256-derived suffix.
